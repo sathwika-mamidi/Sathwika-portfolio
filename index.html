@@ -118,7 +118,6 @@
       const iconFallback={'menu':'☰','arrow-down-right':'↘','mail':'@','github':'GH','arrow-up-right':'↗','hand':'✦','heart-pulse':'✚','messages-square':'▤','music-2':'♫','award':'◆','brain-circuit':'◉','cloud':'☁','send':'→','arrow-up':'↑'};
       document.querySelectorAll('i[data-lucide]').forEach(icon=>{icon.textContent=iconFallback[icon.dataset.lucide]||'•';icon.style.fontStyle='normal';icon.style.fontWeight='800'});
     }
-
     const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
     menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.innerHTML=open?'×':'<i data-lucide="menu"></i>';if(window.lucide)lucide.createIcons()});
     navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}));
